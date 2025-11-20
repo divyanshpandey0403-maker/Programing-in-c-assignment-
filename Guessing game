@@ -1,0 +1,41 @@
+# P#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int secretNumber, guess, attempts = 0;
+
+    srand(time(NULL));  
+    secretNumber = rand() % 100 + 1;  // Random number between 1 and 100
+
+    printf("=== Guessing Game ===\n");
+    printf("I have chosen a number between 1 and 100.\n");
+
+    do {
+        printf("Enter your guess: ");
+        scanf("%d", &guess);
+        attempts++;
+
+        if (guess > secretNumber) {
+            printf("Too high! Try again.\n");
+        } else if (guess < secretNumber) {
+            printf("Too low! Try again.\n");
+        } else {
+            printf("🎉 Correct! You guessed it in %d attempts.\n", attempts);
+        }
+
+    } while (guess != secretNumber);
+
+    return 0;
+}
+Output:-
+=== Guessing Game ===
+I have chosen a number between 1 and 100.
+Enter your guess: 50
+Too high! Try again.
+Enter your guess: 25
+Too low! Try again.
+Enter your guess: 37
+Too high! Try again.
+Enter your guess: 31
+🎉 Correct! You guessed it in 4 attempts.
